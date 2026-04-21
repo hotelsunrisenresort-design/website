@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Sunrise N Resorts | Nagpur's Premier Luxury Destination</title>
+  <meta name="description" content="Hotel Sunrise N Resorts – Luxury hotel near Koradi Temple, Nagpur. 64 rooms, banquet halls, pool, restaurant & bar. Book now on MakeMyTrip." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       ROOT VARIABLES
+    ============================================ */
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #F0D080;
+      --gold-dim:    rgba(201,168,76,0.15);
+      --bg:          #060A0F;
+      --bg2:         #0A1118;
+      --bg3:         #0C1A10;
+      --surface:     rgba(255,255,255,0.04);
+      --border:      rgba(255,255,255,0.10);
+      --border-gold: rgba(201,168,76,0.35);
+      --white:       #FFFFFF;
+      --off-white:   #F4EDE0;
+      --text:        rgba(255,255,255,0.88);
+      --text-dim:    rgba(255,255,255,0.55);
+      --font-h:      'Cormorant Garamond', serif;
+      --font-b:      'Outfit', sans-serif;
+      --ease:        cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-b);
+      font-weight: 400;
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Film grain overlay */
+    body::after {
+      content: "";
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.028; pointer-events: none; z-index: 9999;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 5vw; }
+    section { padding: 10rem 0; position: relative; overflow: hidden; }
+
+    /* ============================================
+       TYPOGRAPHY
+    ============================================ */
+    h1,h2,h3,h4 { font-family: var(--font-h); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; color: var(--white); }
+    .eyebrow {
+      display: block; text-transform: uppercase; letter-spacing: 0.45em;
+      font-size: 0.68rem; font-weight: 600; color: var(--gold);
+      font-family: var(--font-b); margin-bottom: 1.5rem;
+    }
+    .section-title { font-size: clamp(2.2rem, 4.5vw, 3.8rem); margin-bottom: 1.5rem; }
+    .lead { font-size: 1.1rem; color: var(--text-dim); max-width: 560px; line-height: 1.8; }
+
+    .text-gold {
+      background: linear-gradient(135deg, #C9A84C 0%, #F0D080 50%, #C9A84C 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ============================================
+       BUTTONS
+    ============================================ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 1rem 2.4rem; font-family: var(--font-b);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; border: none; cursor: pointer;
+      transition: all 0.35s var(--ease); position: relative; overflow: hidden;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #C9A84C, #F0D080, #C9A84C);
+      background-size: 200% 100%;
+      color: #0C0A06; border-radius: 2px;
+    }
+    .btn-gold:hover { background-position: 100% 0; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 2px;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .btn-whatsapp {
+      background: #25D366; color: #fff; border-radius: 2px;
+    }
+    .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,0.3); }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+    /* ============================================
+       PRELOADER
+    ============================================ */
+    #preloader {
+      position: fixed; inset:0; background: var(--bg); z-index: 99999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; }
+    .preloader-logo { font-family: var(--font-h); font-size: 1.6rem; letter-spacing: 0.5em; color: var(--gold); }
+    .preloader-bar { width: 180px; height: 1px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .preloader-bar-fill { height: 100%; background: var(--gold); animation: loadbar 1.5s ease forwards; }
+    @keyframes loadbar { from{width:0} to{width:100%} }
+
+    /* ============================================
+       NAVBAR
+    ============================================ */
+    #navbar {
+      position: fixed; top:0; width:100%; z-index: 1000;
+      padding: 2rem 0; transition: all 0.5s var(--ease);
+    }
+    #navbar.scrolled {
+      background: rgba(6,10,15,0.92); backdrop-filter: blur(20px);
+      padding: 1.2rem 0; border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--font-h); font-size: 1.4rem; color: var(--white); letter-spacing: 2px; font-weight: 700; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 3rem; list-style: none; align-items: center; }
+    .nav-links a { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.25em; color: var(--text-dim); font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-book { background: var(--gold); color: #0C0A06; padding: 0.7rem 1.8rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 2px; transition: all 0.3s; }
+    .nav-book:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 26px; height: 1.5px; background: var(--white); transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      position: fixed; top:0; right:-100%; width:80%; max-width: 360px; height:100vh;
+      background: #080D13; border-left: 1px solid var(--border); z-index: 999;
+      display: flex; flex-direction: column; padding: 8rem 3rem 4rem;
+      transition: right 0.5s var(--ease); gap: 2.5rem;
+    }
+    .mobile-nav.open { right:0; }
+    .mobile-nav a { font-family: var(--font-h); font-size: 1.6rem; color: var(--white); border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-overlay { position: fixed; inset:0; background: rgba(0,0,0,0.6); z-index: 998; display:none; }
+    .mobile-overlay.open { display:block; }
+
+    /* ============================================
+       HERO
+    ============================================ */
+    .hero {
+      height: 100vh; min-height: 700px;
+      display: flex; align-items: center; justify-content: center;
+      background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2560&q=80') center/cover no-repeat;
+      position: relative; text-align: center;
+    }
+    .hero-overlay {
+      position: absolute; inset:0;
+      background: linear-gradient(to bottom, rgba(6,10,15,0.5) 0%, rgba(6,10,15,0.75) 60%, rgba(6,10,15,1) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero h1 {
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 0.95; letter-spacing: -2px;
+      margin-bottom: 2rem; color: var(--white);
+    }
+    .hero-sub { max-width: 540px; margin: 0 auto 3.5rem; color: rgba(255,255,255,0.72); font-size: 1.05rem; letter-spacing: 0.04em; }
+    .hero-btns { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+    .hero-badges {
+      display: flex; gap: 3rem; justify-content: center; margin-top: 5rem;
+      padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-badge { text-align: center; }
+    .hero-badge-num { font-family: var(--font-h); font-size: 2.2rem; color: var(--gold); display: block; font-style: italic; }
+    .hero-badge-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--text-dim); }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .scroll-hint span { font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--text-dim); }
+    .scroll-dot { width:5px; height:5px; background: var(--gold); border-radius:50%; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+    /* ============================================
+       ROOMS SECTION
+    ============================================ */
+    .rooms-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; margin-top: 6rem; }
+    .room-card {
+      position: relative; overflow: hidden; border: 1px solid var(--border);
+      transition: all 0.6s var(--ease); background: var(--surface);
+    }
+    .room-card:hover { border-color: var(--border-gold); transform: translateY(-10px); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+    .room-img { height: 300px; overflow: hidden; }
+    .room-img img { width:100%; height:100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+    .room-card:hover .room-img img { transform: scale(1.07); }
+    .room-tag {
+      position: absolute; top: 1.5rem; left: 1.5rem;
+      background: var(--gold); color: #0C0A06;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; padding: 0.4rem 1rem;
+    }
+    .room-body { padding: 2.5rem; }
+    .room-body h3 { font-size: 1.7rem; margin-bottom: 0.8rem; color: var(--white); }
+    .room-body p { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.7; }
+    .room-features { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .room-feat { font-size: 0.75rem; color: var(--text-dim); display: flex; align-items: center; gap: 5px; }
+    .room-feat::before { content: "✦"; color: var(--gold); font-size: 0.5rem; }
+    .room-price { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .room-price-amt { font-family: var(--font-h); font-size: 2rem; color: var(--gold); font-style: italic; }
+    .room-price-unit { font-size: 0.8rem; color: var(--text-dim); }
+
+    /* ============================================
+       BOOKING PLATFORMS
+    ============================================ */
+    .platforms { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 5rem 0; }
+    .platforms-label { text-align: center; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.4em; color: var(--text-dim); margin-bottom: 3rem; }
+    .platforms-grid { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .platform-btn {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 1.1rem 2.2rem; border: 1px solid var(--border);
+      background: var(--surface); color: var(--white); font-size: 0.85rem;
+      font-weight: 600; letter-spacing: 0.05em; border-radius: 2px;
+      transition: all 0.35s var(--ease); cursor: pointer; text-decoration: none;
+    }
+    .platform-btn:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .platform-btn img { height: 22px; filter: brightness(0.9) saturate(0.8); }
+    .platform-btn:hover img { filter: brightness(1) saturate(1); }
+
+    /* ============================================
+       AMENITIES
+    ============================================ */
+    .amenities-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; margin-top: 5rem; }
+    .amenity-card {
+      padding: 2.5rem 2rem; border: 1px solid var(--border);
+      background: var(--surface); text-align: center;
+      transition: all 0.4s var(--ease);
+    }
+    .amenity-card:hover { border-color: var(--border-gold); transform: translateY(-6px); }
+    .amenity-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+    .amenity-card h4 { font-size: 1.1rem; color: var(--white); margin-bottom: 0.6rem; font-family: var(--font-h); }
+    .amenity-card p { font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; }
+
+    /* ============================================
+       DINING
+    ============================================ */
+    .dining-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: center; }
+    .dining-img-stack { position: relative; height: 600px; }
+    .dining-img-main {
+      position: absolute; width: 78%; height: 85%;
+      top:0; right:0; overflow: hidden; border: 1px solid var(--border);
+    }
+    .dining-img-main img { width:100%; height:100%; object-fit:cover; }
+    .dining-img-accent {
+      position: absolute; width: 50%; height: 45%;
+      bottom:0; left:0; overflow: hidden;
+      border: 3px solid var(--bg); outline: 1px solid var(--border-gold);
+    }
+    .dining-img-accent img { width:100%; height:100%; object-fit:cover; }
+    .dining-badge {
+      position: absolute; top:45%; left:18%; transform:translate(-50%,-50%);
+      width: 110px; height: 110px; border-radius: 50%;
+      background: var(--gold); display: flex; flex-direction:column;
+      align-items: center; justify-content: center;
+      font-family: var(--font-h); font-style: italic; color: #0C0A06; text-align: center;
+      font-size: 0.85rem; z-index: 3; font-weight: 700; box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    }
+    .dining-features { margin: 2.5rem 0; display: flex; flex-direction: column; gap: 1.2rem; }
+    .dining-feat { display: flex; align-items: flex-start; gap: 1.2rem; padding: 1.2rem; border-left: 2px solid var(--border-gold); }
+    .dining-feat-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .dining-feat h4 { font-size: 1rem; color: var(--white); margin-bottom: 0.3rem; font-family: var(--font-h); }
+    .dining-feat p { font-size: 0.85rem; color: var(--text-dim); }
+
+    /* ============================================
+       EVENTS / BANQUETS
+    ============================================ */
+    .events-hero {
+      background: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2560&q=80') center/cover no-repeat;
+      position: relative;
+    }
+    .events-overlay {
+      position: absolute; inset:0;
+      background: linear-gradient(135deg, rgba(6,10,15,0.9) 0%, rgba(12,26,16,0.85) 100%);
+    }
+    .events-content { position: relative; z-index:2; }
+    .venues-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 5rem; }
+    .venue-card {
+      padding: 2.5rem 2rem; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); transition: all 0.4s var(--ease);
+    }
+    .venue-card:hover { border-color: var(--border-gold); background: rgba(201,168,76,0.06); transform: translateY(-5px); }
+    .venue-number { font-family: var(--font-h); font-size: 3rem; color: var(--border-gold); font-style: italic; display: block; margin-bottom: 1rem; }
+    .venue-card h3 { font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--white); }
+    .venue-card p { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 1.5rem; }
+    .venue-capacity { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); }
+
+    /* ============================================
+       GALLERY
+    ============================================ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 1.2rem; margin-top: 5rem;
+    }
+    .gallery-item { overflow: hidden; position: relative; cursor: pointer; }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+    .gallery-item img { width:100%; height:100%; object-fit: cover; transition: transform 0.8s var(--ease); min-height: 200px; }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item::after {
+      content: ""; position: absolute; inset:0;
+      background: linear-gradient(to top, rgba(6,10,15,0.6) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset:0; z-index: 9998; background: rgba(0,0,0,0.95);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: all 0.4s;
+    }
+    #lightbox.open { opacity: 1; visibility: visible; }
+    #lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+    .lb-close { position: absolute; top: 2rem; right: 2rem; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; }
+
+    /* ============================================
+       TESTIMONIALS
+    ============================================ */
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; margin-top: 5rem; }
+    .testi-card {
+      padding: 2.5rem; border: 1px solid var(--border);
+      background: var(--surface); position: relative;
+    }
+    .testi-quote { font-family: var(--font-h); font-size: 4rem; color: var(--border-gold); line-height: 0.5; display: block; margin-bottom: 1.5rem; }
+    .testi-text { font-size: 0.95rem; color: var(--text-dim); line-height: 1.8; margin-bottom: 2rem; font-style: italic; }
+    .testi-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 1rem; }
+    .testi-author { display: flex; align-items: center; gap: 1rem; }
+    .testi-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #8B6914);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-h); font-size: 1.2rem; color: #fff; font-weight: 600;
+    }
+    .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--white); }
+    .testi-meta { font-size: 0.78rem; color: var(--text-dim); }
+
+    /* ============================================
+       CONTACT / LOCATION
+    ============================================ */
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+    .contact-item { display: flex; gap: 1.5rem; align-items: flex-start; padding: 1.8rem; border: 1px solid var(--border); background: var(--surface); transition: border-color 0.3s; }
+    .contact-item:hover { border-color: var(--border-gold); }
+    .contact-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .contact-item h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 0.4rem; font-family: var(--font-b); }
+    .contact-item p, .contact-item a { font-size: 0.95rem; color: var(--text-dim); line-height: 1.7; }
+    .contact-item a:hover { color: var(--gold); }
+    .map-wrap { height: 500px; border: 1px solid var(--border); overflow: hidden; position: relative; }
+    .map-wrap iframe { width:100%; height:100%; border:none; }
+
+    /* Inquiry Form */
+    .inquiry-form { margin-top: 2.5rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--text-dim); }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--white); padding: 0.9rem 1.2rem; font-family: var(--font-b);
+      font-size: 0.9rem; outline: none; transition: border-color 0.3s; border-radius: 1px;
+      width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select option { background: #0A1118; }
+    .form-group.full { grid-column: span 2; }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { grid-column: span 2; }
+
+    /* ============================================
+       FLOATING BUTTONS
+    ============================================ */
+    .fab-container { position: fixed; bottom: 2.5rem; right: 2.5rem; display: flex; flex-direction: column; gap: 1rem; z-index: 2000; align-items: flex-end; }
+    .fab-book {
+      display: flex; align-items: center; gap: 0.7rem;
+      background: var(--gold); color: #0C0A06;
+      padding: 0.9rem 1.8rem; font-family: var(--font-b);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; border-radius: 30px;
+      box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+      transition: all 0.35s var(--ease);
+    }
+    .fab-book:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,168,76,0.5); }
+    .fab-wa {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+      transition: all 0.35s var(--ease);
+    }
+    .fab-wa:hover { background: #20c25e; transform: translateY(-3px) scale(1.05); }
+    .fab-wa svg { width: 26px; height: 26px; fill: #fff; }
+    .fab-call {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.35s var(--ease);
+    }
+    .fab-call:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .fab-call svg { width: 22px; height: 22px; fill: var(--white); }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 6rem 0 3rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 5rem; }
+    .footer-brand h3 { font-family: var(--font-h); font-size: 1.5rem; color: var(--white); letter-spacing: 2px; margin-bottom: 1.2rem; }
+    .footer-brand p { font-size: 0.9rem; color: var(--text-dim); line-height: 1.8; max-width: 280px; }
+    .footer-col h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 1.8rem; font-family: var(--font-b); }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+    .footer-col ul li a { font-size: 0.9rem; color: var(--text-dim); transition: color 0.3s; }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+    .footer-bottom p { font-size: 0.8rem; color: var(--text-dim); }
+    .social-links { display: flex; gap: 1.2rem; }
+    .social-link {
+      width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-dim); font-size: 0.8rem; transition: all 0.3s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* ============================================
+       SCROLL REVEAL
+    ============================================ */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+    .reveal-delay-4 { transition-delay: 0.6s; }
+
+    /* ============================================
+       SECTION BACKGROUNDS
+    ============================================ */
+    .bg-dark2 { background: var(--bg2); }
+    .bg-dark3 { background: var(--bg3); }
+    .divider-line { height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 2rem 0; }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 1100px) {
+      .amenities-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+    @media (max-width: 900px) {
+      .rooms-grid { grid-template-columns: 1fr 1fr; }
+      .venues-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .dining-layout { grid-template-columns: 1fr; gap: 4rem; }
+      .dining-img-stack { height: 400px; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(4) { grid-column: span 2; }
+      .nav-links, .nav-book { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 6rem 0; }
+      .rooms-grid { grid-template-columns: 1fr; }
+      .venues-grid { grid-template-columns: 1fr; }
+      .amenities-grid { grid-template-columns: repeat(2,1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .form-submit { grid-column: span 1; }
+      .hero h1 { font-size: 3rem; letter-spacing: -1px; }
+      .hero-badges { flex-wrap: wrap; gap: 2rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .fab-container { bottom: 1.5rem; right: 1.5rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div id="preloader">
+  <div class="preloader-logo">SUNRISE N RESORTS</div>
+  <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">SUNRISE <span>N</span> RESORTS</a>
+    <ul class="nav-links">
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#dining">Dining</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank" class="nav-book">Book Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#rooms" class="mobile-link">Rooms</a>
+  <a href="#amenities" class="mobile-link">Amenities</a>
+  <a href="#dining" class="mobile-link">Dining</a>
+  <a href="#events" class="mobile-link">Events</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank" class="btn btn-gold" style="margin-top:1rem; justify-content:center;">Book Online</a>
+  <a href="https://wa.me/919130083077" target="_blank" class="btn btn-whatsapp" style="justify-content:center;">
+    <svg viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.12.551 4.195 1.6 6L.51 23.491l5.603-1.469a11.97 11.97 0 0 0 5.918 1.56h.005c6.645 0 12.031-5.385 12.031-12.031S18.676 0 12.031 0zm0 21.579c-1.8 0-3.56-.484-5.106-1.4l-.367-.217-3.791.995.996-3.69-.238-.38c-1.002-1.597-1.53-3.418-1.53-5.31A10.024 10.024 0 0 1 12.031 2.003c5.525 0 10.026 4.5 10.026 10.028 0 5.524-4.5 10.025-10.026 10.025zM17.52 14.1c-.301-.15-1.782-.879-2.058-.98-.276-.101-.477-.15-.678.15s-.779.98-.954 1.18c-.176.201-.351.226-.653.076-2.138-1.074-3.585-2.718-4.184-3.76-.176-.301.125-.262.413-.836.1-.2.05-.376-.025-.526-.075-.15-.678-1.631-.93-2.233-.245-.589-.494-.509-.678-.519h-.578c-.201 0-.527.075-.803.376-.276.301-1.054 1.03-1.054 2.509s1.079 2.91 1.23 3.111c.15.2 2.122 3.238 5.138 4.538 1.834.789 2.651.854 3.633.722 1.11-.148 3.385-1.381 3.861-2.718.477-1.336.477-2.482.327-2.718-.15-.226-.552-.376-.853-.526z"/></svg>
+    WhatsApp Us
+  </a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content reveal">
+    <span class="eyebrow">Near Koradi Temple, Nagpur</span>
+    <h1>Where <span class="text-gold" style="font-style:italic;">Luxury</span><br>Meets Serenity</h1>
+    <p class="hero-sub">A premier resort destination offering 64 exquisitely appointed rooms, grand banquet venues, fine dining & an enchanting pool, all nestled amid nature.</p>
+    <div class="hero-btns">
+      <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank" class="btn btn-gold">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        Book a Room
+      </a>
+      <a href="https://wa.me/919130083077" target="_blank" class="btn btn-whatsapp">
+        <svg viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.12.551 4.195 1.6 6L.51 23.491l5.603-1.469a11.97 11.97 0 0 0 5.918 1.56h.005c6.645 0 12.031-5.385 12.031-12.031S18.676 0 12.031 0zm0 21.579c-1.8 0-3.56-.484-5.106-1.4l-.367-.217-3.791.995.996-3.69-.238-.38c-1.002-1.597-1.53-3.418-1.53-5.31A10.024 10.024 0 0 1 12.031 2.003c5.525 0 10.026 4.5 10.026 10.028 0 5.524-4.5 10.025-10.026 10.025zM17.52 14.1c-.301-.15-1.782-.879-2.058-.98-.276-.101-.477-.15-.678.15s-.779.98-.954 1.18c-.176.201-.351.226-.653.076-2.138-1.074-3.585-2.718-4.184-3.76-.176-.301.125-.262.413-.836.1-.2.05-.376-.025-.526-.075-.15-.678-1.631-.93-2.233-.245-.589-.494-.509-.678-.519h-.578c-.201 0-.527.075-.803.376-.276.301-1.054 1.03-1.054 2.509s1.079 2.91 1.23 3.111c.15.2 2.122 3.238 5.138 4.538 1.834.789 2.651.854 3.633.722 1.11-.148 3.385-1.381 3.861-2.718.477-1.336.477-2.482.327-2.718-.15-.226-.552-.376-.853-.526z"/></svg>
+        Quick Enquiry
+      </a>
+      <a href="#events" class="btn btn-outline">View Banquets</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge"><span class="hero-badge-num">64</span><span class="hero-badge-label">Luxury Rooms</span></div>
+      <div class="hero-badge"><span class="hero-badge-num">5</span><span class="hero-badge-label">Event Venues</span></div>
+      <div class="hero-badge"><span class="hero-badge-num">∞</span><span class="hero-badge-label">Memories Created</span></div>
+      <div class="hero-badge"><span class="hero-badge-num">★4.2</span><span class="hero-badge-label">Google Rating</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-dot"></div></div>
+</section>
+
+<!-- ===== BOOKING PLATFORMS ===== -->
+<div class="platforms">
+  <p class="platforms-label">Book Instantly On Your Preferred Platform</p>
+  <div class="platforms-grid">
+    <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank" class="platform-btn">
+      🏨 MakeMyTrip
+    </a>
+    <a href="https://www.goibibo.com/hotels/sunrise-n-resorts-hotel-in-savner-920749023690739427/" target="_blank" class="platform-btn">
+      ✈️ Goibibo
+    </a>
+    <a href="https://www.booking.com/hotel/in/sunrise-n-resorts.html" target="_blank" class="platform-btn">
+      🌐 Booking.com
+    </a>
+    <a href="https://www.tripadvisor.in/Hotel_Review-g662323-d10101845-Reviews-Hotel_Sunrise_N_Resorts-Nagpur_Nagpur_District_Maharashtra.html" target="_blank" class="platform-btn">
+      🌟 TripAdvisor
+    </a>
+    <a href="https://wa.me/919130083077?text=Hello%2C%20I%20want%20to%20book%20a%20room%20at%20Hotel%20Sunrise%20N%20Resorts" target="_blank" class="platform-btn">
+      💬 Direct via WhatsApp
+    </a>
+    <a href="tel:+919130083077" class="platform-btn">
+      📞 Call to Book
+    </a>
+  </div>
+</div>
+
+<!-- ===== ROOMS ===== -->
+<section id="rooms" class="bg-dark2">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="eyebrow">Accommodations</span>
+      <h2 class="section-title">Crafted for <span class="text-gold" style="font-style:italic;">Comfort</span></h2>
+      <p class="lead" style="margin: 0 auto;">Each room is a curated sanctuary — thoughtfully designed with premium furnishings, modern amenities, and serene views.</p>
+    </div>
+
+    <div class="rooms-grid">
+      <!-- Deluxe -->
+      <div class="room-card reveal reveal-delay-1">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80" alt="Deluxe Room" loading="lazy" />
+        </div>
+        <div class="room-tag">Deluxe</div>
+        <div class="room-body">
+          <h3>Deluxe Room</h3>
+          <p>Elegant and cozy, perfect for business travellers and couples. Panoramic lawn views, plush bedding & all modern conveniences.</p>
+          <div class="room-features">
+            <span class="room-feat">King/Twin Bed</span>
+            <span class="room-feat">AC & TV</span>
+            <span class="room-feat">Free WiFi</span>
+            <span class="room-feat">Room Service</span>
+          </div>
+          <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank" class="btn btn-gold" style="width:100%; justify-content:center;">
+            Check Availability & Book
+          </a>
+        </div>
+      </div>
+
+      <!-- Super Deluxe -->
+      <div class="room-card reveal reveal-delay-2">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Super Deluxe Room" loading="lazy" />
+        </div>
+        <div class="room-tag" style="background:var(--bg3); border:1px solid var(--border-gold); color:var(--gold);">Super Deluxe</div>
+        <div class="room-body">
+          <h3>Super Deluxe Room</h3>
+          <p>Spacious interiors with premium hand-crafted details. Upgraded amenities, extra lounging space & exclusive terrace access.</p>
+          <div class="room-features">
+            <span class="room-feat">Extra Space</span>
+            <span class="room-feat">Terrace Access</span>
+            <span class="room-feat">Mini Bar</span>
+            <span class="room-feat">Premium Toiletries</span>
+          </div>
+          <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank" class="btn btn-gold" style="width:100%; justify-content:center;">
+            Check Availability & Book
+          </a>
+        </div>
+      </div>
+
+      <!-- Executive -->
+      <div class="room-card reveal reveal-delay-3">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="Executive Room" loading="lazy" />
+        </div>
+        <div class="room-tag" style="background: linear-gradient(135deg,#C9A84C,#F0D080); color:#0C0A06;">Executive</div>
+        <div class="room-body">
+          <h3>Executive Suite</h3>
+          <p>Our finest category. Floor-to-ceiling elegance with premium furnishings, enhanced workspace & all luxury inclusions.</p>
+          <div class="room-features">
+            <span class="room-feat">Suite Layout</span>
+            <span class="room-feat">Work Desk</span>
+            <span class="room-feat">Bathtub</span>
+            <span class="room-feat">Pool View</span>
+          </div>
+          <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank" class="btn btn-gold" style="width:100%; justify-content:center;">
+            Check Availability & Book
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AMENITIES ===== -->
+<section id="amenities">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="eyebrow">Hotel Facilities</span>
+      <h2 class="section-title">Everything You <span class="text-gold" style="font-style:italic;">Deserve</span></h2>
+      <p class="lead" style="margin: 0 auto;">World-class amenities designed to make your stay extraordinary — from poolside relaxation to fine dining.</p>
+    </div>
+
+    <div class="amenities-grid">
+      <div class="amenity-card reveal reveal-delay-1">
+        <div class="amenity-icon">🏊</div>
+        <h4>Swimming Pool</h4>
+        <p>Stunning outdoor pool surrounded by lush greenery. Open daily for guests.</p>
+      </div>
+      <div class="amenity-card reveal reveal-delay-2">
+        <div class="amenity-icon">🍽️</div>
+        <h4>Fine Dining Restaurant</h4>
+        <p>Multi-cuisine restaurant serving authentic Indian, Chinese & Continental cuisines.</p>
+      </div>
+      <div class="amenity-card reveal reveal-delay-3">
+        <div class="amenity-icon">🍸</div>
+        <h4>Premium Bar — ELIXIR</h4>
+        <p>Signature craft cocktails, premium spirits & a curated selection of wines & beers.</p>
+      </div>
+      <div class="amenity-card reveal reveal-delay-4">
+        <div class="amenity-icon">🎪</div>
+        <h4>Banquet Halls</h4>
+        <p>5 grand event venues capable of hosting 50 to 2000+ guests.</p>
+      </div>
+      <div class="amenity-card reveal reveal-delay-1">
+        <div class="amenity-icon">📶</div>
+        <h4>High-Speed WiFi</h4>
+        <p>Complimentary high-speed internet throughout the property.</p>
+      </div>
+      <div class="amenity-card reveal reveal-delay-2">
+        <div class="amenity-icon">🚗</div>
+        <h4>Ample Parking</h4>
+        <p>Large dedicated parking space for personal vehicles and buses.</p>
+      </div>
+      <div class="amenity-card reveal reveal-delay-3">
+        <div class="amenity-icon">🕌</div>
+        <h4>Near Koradi Temple</h4>
+        <p>Ideally located just minutes from the sacred Koradi Mata Temple.</p>
+      </div>
+      <div class="amenity-card reveal reveal-delay-4">
+        <div class="amenity-icon">🛎️</div>
+        <h4>24/7 Room Service</h4>
+        <p>Round-the-clock concierge and room service for all your needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DINING ===== -->
+<section id="dining" class="bg-dark3">
+  <div class="container">
+    <div class="dining-layout">
+      <div class="dining-text reveal">
+        <span class="eyebrow">Restaurant & Bar</span>
+        <h2 class="section-title">A Culinary <span class="text-gold" style="font-style:italic;">Journey</span></h2>
+        <p class="lead">From lavish breakfast spreads to intimate candlelit dinners — our chefs craft every dish with locally-sourced ingredients and regional flair.</p>
+
+        <div class="dining-features">
+          <div class="dining-feat">
+            <div class="dining-feat-icon">🍛</div>
+            <div>
+              <h4>Multi-Cuisine Restaurant</h4>
+              <p>North Indian, South Indian, Chinese, Continental — all under one roof. Open for breakfast, lunch & dinner.</p>
+            </div>
+          </div>
+          <div class="dining-feat">
+            <div class="dining-feat-icon">🍸</div>
+            <div>
+              <h4>ELIXIR Bar</h4>
+              <p>Premium bar stocked with finest spirits, craft cocktails, mocktails and our signature ELIXIR house specials.</p>
+            </div>
+          </div>
+          <div class="dining-feat">
+            <div class="dining-feat-icon">🌿</div>
+            <div>
+              <h4>Poolside Dining</h4>
+              <p>Enjoy snacks and drinks by the pool. Perfect for casual evenings with family.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="https://wa.me/919130083077?text=I%20want%20to%20reserve%20a%20table%20at%20Hotel%20Sunrise%20Restaurant" target="_blank" class="btn btn-gold">Reserve a Table</a>
+          <a href="https://wa.me/919130083077?text=Please%20share%20your%20menu" target="_blank" class="btn btn-outline">View Menu</a>
+        </div>
+      </div>
+
+      <div class="dining-img-stack reveal reveal-delay-2">
+        <div class="dining-img-main">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Fine Dining" loading="lazy" />
+        </div>
+        <div class="dining-img-accent">
+          <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=600&q=80" alt="Bar" loading="lazy" />
+        </div>
+        <div class="dining-badge">Open<br>Daily<br>7AM–11PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENTS & BANQUETS ===== -->
+<section id="events" class="events-hero">
+  <div class="events-overlay"></div>
+  <div class="container events-content">
+    <div style="text-align:center;" class="reveal">
+      <span class="eyebrow">Grand Celebrations</span>
+      <h2 class="section-title">Where Every <span class="text-gold" style="font-style:italic;">Dream</span> Unfolds</h2>
+      <p class="lead" style="margin: 0 auto; color: rgba(255,255,255,0.65);">From intimate engagements to grand weddings, corporate conferences to milestone birthdays — our venues are crafted for legacy moments.</p>
+    </div>
+
+    <div class="venues-grid">
+      <div class="venue-card reveal reveal-delay-1">
+        <span class="venue-number">01</span>
+        <h3>Kiaan Hall</h3>
+        <p>Our flagship indoor banquet hall with impeccable décor, state-of-the-art AV systems and flexible seating arrangements.</p>
+        <span class="venue-capacity">✦ Capacity: 300–800 Guests</span>
+      </div>
+      <div class="venue-card reveal reveal-delay-2">
+        <span class="venue-number">02</span>
+        <h3>RP Millennium</h3>
+        <p>A grand multi-purpose hall built for large-scale corporate events, product launches and grand receptions.</p>
+        <span class="venue-capacity">✦ Capacity: 500–2000 Guests</span>
+      </div>
+      <div class="venue-card reveal reveal-delay-3">
+        <span class="venue-number">03</span>
+        <h3>Taraasha Lawn</h3>
+        <p>An open-sky extravaganza. Sprawling manicured lawns under the stars — perfect for dreamy weddings and receptions.</p>
+        <span class="venue-capacity">✦ Capacity: 500–1500 Guests</span>
+      </div>
+      <div class="venue-card reveal reveal-delay-1">
+        <span class="venue-number">04</span>
+        <h3>Poolside Venue</h3>
+        <p>Exclusive poolside setting for intimate gatherings, cocktail parties and social events with ambient lighting.</p>
+        <span class="venue-capacity">✦ Capacity: 50–200 Guests</span>
+      </div>
+      <div class="venue-card reveal reveal-delay-2">
+        <span class="venue-number">05</span>
+        <h3>Garden Lawn</h3>
+        <p>Lush garden space with natural greenery — ideal for haldi, mehendi ceremonies, morning brunches and casual events.</p>
+        <span class="venue-capacity">✦ Capacity: 100–400 Guests</span>
+      </div>
+      <div class="venue-card reveal reveal-delay-3" style="background: rgba(201,168,76,0.07); border-color: var(--border-gold); display:flex; flex-direction:column; justify-content:center; align-items:flex-start;">
+        <span class="eyebrow" style="margin-bottom:1rem;">Get a Free Quote</span>
+        <h3 style="font-size:1.3rem; margin-bottom:1rem;">Planning an Event?</h3>
+        <p style="color:var(--text-dim); font-size:0.88rem; margin-bottom:2rem;">Share your requirements and our event team will send you a detailed quotation within 2 hours.</p>
+        <a href="https://wa.me/919130083077?text=Hi%2C%20I%20want%20to%20enquire%20about%20an%20event%20at%20Hotel%20Sunrise%20N%20Resorts.%20Please%20share%20the%20venue%20details%20and%20pricing." target="_blank" class="btn btn-gold">
+          <svg viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.12.551 4.195 1.6 6L.51 23.491l5.603-1.469a11.97 11.97 0 0 0 5.918 1.56h.005c6.645 0 12.031-5.385 12.031-12.031S18.676 0 12.031 0zm0 21.579c-1.8 0-3.56-.484-5.106-1.4l-.367-.217-3.791.995.996-3.69-.238-.38c-1.002-1.597-1.53-3.418-1.53-5.31A10.024 10.024 0 0 1 12.031 2.003c5.525 0 10.026 4.5 10.026 10.028 0 5.524-4.5 10.025-10.026 10.025zM17.52 14.1c-.301-.15-1.782-.879-2.058-.98-.276-.101-.477-.15-.678.15s-.779.98-.954 1.18c-.176.201-.351.226-.653.076-2.138-1.074-3.585-2.718-4.184-3.76-.176-.301.125-.262.413-.836.1-.2.05-.376-.025-.526-.075-.15-.678-1.631-.93-2.233-.245-.589-.494-.509-.678-.519h-.578c-.201 0-.527.075-.803.376-.276.301-1.054 1.03-1.054 2.509s1.079 2.91 1.23 3.111c.15.2 2.122 3.238 5.138 4.538 1.834.789 2.651.854 3.633.722 1.11-.148 3.385-1.381 3.861-2.718.477-1.336.477-2.482.327-2.718-.15-.226-.552-.376-.853-.526z"/></svg>
+          WhatsApp Enquiry
+        </a>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:5rem;" class="reveal">
+      <a href="https://wa.me/919130083077?text=Hi%2C%20please%20send%20me%20the%20banquet%20brochure%20and%20pricing%20details" target="_blank" class="btn btn-outline" style="margin-right:1rem;">Download Brochure</a>
+      <a href="tel:+919130083077" class="btn btn-gold">📞 Call Our Event Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" class="bg-dark2">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="eyebrow">Photo Gallery</span>
+      <h2 class="section-title">Moments <span class="text-gold" style="font-style:italic;">Captured</span></h2>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80" alt="Hotel Exterior" loading="lazy" /></div>
+      <div class="gallery-item reveal reveal-delay-1"><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80" alt="Pool" loading="lazy" /></div>
+      <div class="gallery-item reveal reveal-delay-2"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Room" loading="lazy" /></div>
+      <div class="gallery-item reveal reveal-delay-1"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80" alt="Wedding Hall" loading="lazy" /></div>
+      <div class="gallery-item reveal reveal-delay-2"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Restaurant" loading="lazy" /></div>
+      <div class="gallery-item reveal reveal-delay-3"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80" alt="Lobby" loading="lazy" /></div>
+    </div>
+
+    <div style="text-align:center; margin-top:4rem;" class="reveal">
+      <a href="https://www.instagram.com/sunrise_n_resort_nagpur/" target="_blank" class="btn btn-outline">
+        📸 More on Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="eyebrow">Guest Reviews</span>
+      <h2 class="section-title">Stories They <span class="text-gold" style="font-style:italic;">Left Behind</span></h2>
+      <p class="lead" style="margin: 0 auto;">Real words from real guests who experienced the warmth of Sunrise.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <span class="testi-quote">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">The rooms were immaculate and the staff was incredibly warm. Celebrated our anniversary here — the poolside decoration arranged by the team was beyond beautiful. Will come back every year!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <p class="testi-name">Priya Sharma</p>
+            <p class="testi-meta">Anniversary Stay · MakeMyTrip Review</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <span class="testi-quote">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Hosted our daughter's wedding in Taraasha Lawn. The event team was professional, the food was outstanding and the décor was magical. Every guest praised the venue. Highly recommended!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <p class="testi-name">Ramesh Deshmukh</p>
+            <p class="testi-meta">Wedding · Google Review</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-3">
+        <span class="testi-quote">"</span>
+        <div class="testi-stars">★★★★☆</div>
+        <p class="testi-text">Best hotel near Koradi Temple! Clean rooms, great food, and the pool area is perfect for kids. Visited for Navratri — the location near the temple is super convenient. Staff went above and beyond.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <p class="testi-name">Aditya Wankhede</p>
+            <p class="testi-meta">Family Stay · TripAdvisor Review</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:4rem;" class="reveal">
+      <a href="https://www.tripadvisor.in/Hotel_Review-g662323-d10101845-Reviews-Hotel_Sunrise_N_Resorts-Nagpur_Nagpur_District_Maharashtra.html" target="_blank" class="btn btn-outline">Write a Review</a>
+      <a href="https://wa.me/919130083077?text=I%20visited%20Hotel%20Sunrise%20and%20loved%20my%20stay!" target="_blank" class="btn btn-gold" style="margin-left:1rem;">Share Your Experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT & LOCATION ===== -->
+<section id="contact" class="bg-dark2">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="eyebrow">Contact & Location</span>
+      <h2 class="section-title">Find Us in <span class="text-gold" style="font-style:italic;">Nagpur</span></h2>
+    </div>
+
+    <div class="contact-layout" style="margin-top:5rem;">
+      <div class="reveal">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>Nagpur-Chhindwara Road, Dahegaon (R),<br>Near Koradi Temple, Nagpur – 441113<br>Maharashtra, India</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:+919130083077">+91 91300 83077</a><br>
+              <a href="tel:+919834099497">+91 98340 99497</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/919130083077" target="_blank">Chat for Bookings & Enquiries</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:info@hotelsunrisenresorts.com">info@hotelsunrisenresorts.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Check-in / Check-out</h4>
+              <p>Check-in: 12:00 PM &nbsp;&nbsp;|&nbsp;&nbsp; Check-out: 11:00 AM<br>24-hour reception available</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Enquiry Form -->
+        <div class="inquiry-form" style="margin-top:3rem;">
+          <h3 style="font-size:1.6rem; margin-bottom:0.5rem;">Quick Enquiry</h3>
+          <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:2rem;">Fill the form — we'll reply within 2 hours via WhatsApp or call.</p>
+          <div class="form-grid" id="enquiryForm">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="fname" placeholder="Rahul Sharma" />
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" id="fphone" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label>Enquiry Type</label>
+              <select id="ftype">
+                <option value="Room Booking">Room Booking</option>
+                <option value="Banquet / Event">Banquet / Event</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Restaurant Booking">Restaurant Booking</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Date</label>
+              <input type="date" id="fdate" />
+            </div>
+            <div class="form-group full">
+              <label>Message (Optional)</label>
+              <textarea id="fmsg" placeholder="Tell us more about your requirements..."></textarea>
+            </div>
+            <div class="form-submit">
+              <button onclick="sendEnquiry()" class="btn btn-gold" style="width:100%; justify-content:center; padding:1.2rem;">
+                <svg viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.12.551 4.195 1.6 6L.51 23.491l5.603-1.469a11.97 11.97 0 0 0 5.918 1.56h.005c6.645 0 12.031-5.385 12.031-12.031S18.676 0 12.031 0zm0 21.579c-1.8 0-3.56-.484-5.106-1.4l-.367-.217-3.791.995.996-3.69-.238-.38c-1.002-1.597-1.53-3.418-1.53-5.31A10.024 10.024 0 0 1 12.031 2.003c5.525 0 10.026 4.5 10.026 10.028 0 5.524-4.5 10.025-10.026 10.025zM17.52 14.1c-.301-.15-1.782-.879-2.058-.98-.276-.101-.477-.15-.678.15s-.779.98-.954 1.18c-.176.201-.351.226-.653.076-2.138-1.074-3.585-2.718-4.184-3.76-.176-.301.125-.262.413-.836.1-.2.05-.376-.025-.526-.075-.15-.678-1.631-.93-2.233-.245-.589-.494-.509-.678-.519h-.578c-.201 0-.527.075-.803.376-.276.301-1.054 1.03-1.054 2.509s1.079 2.91 1.23 3.111c.15.2 2.122 3.238 5.138 4.538 1.834.789 2.651.854 3.633.722 1.11-.148 3.385-1.381 3.861-2.718.477-1.336.477-2.482.327-2.718-.15-.226-.552-.376-.853-.526z"/></svg>
+                Send via WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3718.5473722956247!2d79.0812847!3d21.2813137!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4ea4f4337b51f%3A0xe7f975764d7c07e0!2sHotel%20Sunrise%20N%20Resorts!5e0!3m2!1sen!2sin!4v1713087000000!5m2!1sen!2sin"
+            allowfullscreen="" loading="lazy"
+            title="Hotel Sunrise N Resorts Location"
+          ></iframe>
+        </div>
+        <div style="display:flex; gap:1rem; margin-top:1.5rem; flex-wrap:wrap;">
+          <a href="https://goo.gl/maps/hotel-sunrise-nagpur" target="_blank" class="btn btn-outline" style="flex:1; justify-content:center;">📍 Open in Maps</a>
+          <a href="https://wa.me/919130083077?text=Can%20you%20share%20exact%20location%20directions%20to%20Hotel%20Sunrise%20N%20Resorts%3F" target="_blank" class="btn btn-gold" style="flex:1; justify-content:center;">Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>SUNRISE N RESORTS</h3>
+        <div class="divider-line" style="margin-bottom:1.5rem;"></div>
+        <p>Nagpur's premier luxury hotel and event destination. A sanctuary of elegance, comfort & celebration since 2015.</p>
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank" class="btn btn-gold" style="font-size:0.7rem; padding:0.7rem 1.5rem;">Book a Room</a>
+          <a href="https://wa.me/919130083077" target="_blank" class="btn btn-whatsapp" style="font-size:0.7rem; padding:0.7rem 1.5rem;">
+            <svg viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.12.551 4.195 1.6 6L.51 23.491l5.603-1.469a11.97 11.97 0 0 0 5.918 1.56h.005c6.645 0 12.031-5.385 12.031-12.031S18.676 0 12.031 0zm0 21.579c-1.8 0-3.56-.484-5.106-1.4l-.367-.217-3.791.995.996-3.69-.238-.38c-1.002-1.597-1.53-3.418-1.53-5.31A10.024 10.024 0 0 1 12.031 2.003c5.525 0 10.026 4.5 10.026 10.028 0 5.524-4.5 10.025-10.026 10.025z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#rooms">Rooms & Suites</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#dining">Dining & Bar</a></li>
+          <li><a href="#events">Events & Banquets</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Book Online</h4>
+        <ul>
+          <li><a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank">MakeMyTrip</a></li>
+          <li><a href="https://www.goibibo.com/hotels/sunrise-n-resorts-hotel-in-savner-920749023690739427/" target="_blank">Goibibo</a></li>
+          <li><a href="https://www.booking.com/hotel/in/sunrise-n-resorts.html" target="_blank">Booking.com</a></li>
+          <li><a href="https://www.tripadvisor.in/Hotel_Review-g662323-d10101845-Reviews-Hotel_Sunrise_N_Resorts-Nagpur_Nagpur_District_Maharashtra.html" target="_blank">TripAdvisor</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/sunrise_n_resort_nagpur/" target="_blank">📸 Instagram</a></li>
+          <li><a href="https://www.facebook.com/hotelsunrisenresorts" target="_blank">📘 Facebook</a></li>
+          <li><a href="https://www.youtube.com/@hotelsunrise" target="_blank">▶️ YouTube</a></li>
+          <li><a href="https://www.tripadvisor.in/Hotel_Review-g662323-d10101845-Reviews-Hotel_Sunrise_N_Resorts-Nagpur_Nagpur_District_Maharashtra.html" target="_blank">⭐ TripAdvisor Reviews</a></li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <h4>Contact</h4>
+          <p style="font-size:0.88rem; color:var(--text-dim); line-height:1.8;">
+            <a href="tel:+919130083077" style="color:var(--text-dim);">+91 91300 83077</a><br>
+            <a href="tel:+919834099497" style="color:var(--text-dim);">+91 98340 99497</a><br>
+            Nagpur-Chhindwara Road<br>Dahegaon (R), Nagpur 441113
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Hotel Sunrise N Resorts. All Rights Reserved.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/sunrise_n_resort_nagpur/" target="_blank" class="social-link" aria-label="Instagram">📸</a>
+        <a href="https://www.facebook.com/hotelsunrisenresorts" target="_blank" class="social-link" aria-label="Facebook">📘</a>
+        <a href="https://wa.me/919130083077" target="_blank" class="social-link" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING ACTION BUTTONS ===== -->
+<div class="fab-container">
+  <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=201512120810123503" target="_blank" class="fab-book">
+    🏨 Book Online
+  </a>
+  <a href="https://wa.me/919130083077?text=Hello!%20I%20want%20to%20enquire%20about%20Hotel%20Sunrise%20N%20Resorts." target="_blank" class="fab-wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.12.551 4.195 1.6 6L.51 23.491l5.603-1.469a11.97 11.97 0 0 0 5.918 1.56h.005c6.645 0 12.031-5.385 12.031-12.031S18.676 0 12.031 0zm0 21.579c-1.8 0-3.56-.484-5.106-1.4l-.367-.217-3.791.995.996-3.69-.238-.38c-1.002-1.597-1.53-3.418-1.53-5.31A10.024 10.024 0 0 1 12.031 2.003c5.525 0 10.026 4.5 10.026 10.028 0 5.524-4.5 10.025-10.026 10.025zM17.52 14.1c-.301-.15-1.782-.879-2.058-.98-.276-.101-.477-.15-.678.15s-.779.98-.954 1.18c-.176.201-.351.226-.653.076-2.138-1.074-3.585-2.718-4.184-3.76-.176-.301.125-.262.413-.836.1-.2.05-.376-.025-.526-.075-.15-.678-1.631-.93-2.233-.245-.589-.494-.509-.678-.519h-.578c-.201 0-.527.075-.803.376-.276.301-1.054 1.03-1.054 2.509s1.079 2.91 1.23 3.111c.15.2 2.122 3.238 5.138 4.538 1.834.789 2.651.854 3.633.722 1.11-.148 3.385-1.381 3.861-2.718.477-1.336.477-2.482.327-2.718-.15-.226-.552-.376-.853-.526z"/></svg>
+  </a>
+  <a href="tel:+919130083077" class="fab-call" aria-label="Call">
+    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+  </a>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="Gallery" />
+</div>
+
+<!-- ===== JS ===== -->
+<script>
+  // Preloader
+  window.addEventListener('load', () => {
+    setTimeout(() => { document.getElementById('preloader').classList.add('hidden'); }, 1600);
+  });
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Hamburger menu
+  const ham = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileOverlay = document.getElementById('mobileOverlay');
+
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+    mobileOverlay.classList.toggle('open');
+  });
+  mobileOverlay.addEventListener('click', () => {
+    ham.classList.remove('open');
+    mobileNav.classList.remove('open');
+    mobileOverlay.classList.remove('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      ham.classList.remove('open');
+      mobileNav.classList.remove('open');
+      mobileOverlay.classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // Gallery lightbox
+  document.querySelectorAll('.gallery-item img').forEach(img => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', () => {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+  // WhatsApp Enquiry Form
+  function sendEnquiry() {
+    const name  = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const type  = document.getElementById('ftype').value;
+    const date  = document.getElementById('fdate').value;
+    const msg   = document.getElementById('fmsg').value.trim();
+
+    if (!name || !phone) {
+      alert('Please enter your name and phone number.');
+      return;
+    }
+
+    const text = `Hello Hotel Sunrise N Resorts! 🌅\n\n*New Enquiry*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n📋 Type: ${type}\n📅 Date: ${date || 'Flexible'}\n💬 Message: ${msg || 'No additional message'}\n\nPlease get in touch with me. Thank you!`;
+
+    const waUrl = `https://wa.me/919130083077?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, '_blank');
+  }
+
+  // Allow Enter on form fields
+  document.querySelectorAll('#enquiryForm input, #enquiryForm select, #enquiryForm textarea').forEach(el => {
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && el.tagName !== 'TEXTAREA') sendEnquiry();
+    });
+  });
+</script>
+</body>
+</html>
